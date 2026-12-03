@@ -60,4 +60,4 @@ npm run build
 
 ## Captura de tela
 
-A captura pode ser adicionada após iniciar a aplicação e carregar os livros, salvando uma imagem da tela como `screenshot.png`.
+Não incluída: o navegador disponível neste ambiente não conseguiu acessar os servidores locais para capturar a interface.

@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import BookList from './components/BookList/BookList.jsx';
 import BookDetails from './components/BookDetails/BookDetails.jsx';
-
-const API_URL = 'https://potterapi-fedeperin.vercel.app/en/books';
+import { loadBooks } from './catalogUtils.js';
 
 export default function App() {
   const [books, setBooks] = useState([]);
@@ -19,11 +18,7 @@ export default function App() {
     setSearched(true);
     setSelectedBook(null);
     try {
-      const response = await fetch(API_URL);
-      if (!response.ok) throw new Error(`Não foi possível carregar os livros (erro HTTP ${response.status}).`);
-      const data = await response.json();
-      if (!Array.isArray(data)) throw new Error('A resposta recebida está em um formato inesperado. Tente novamente.');
-      setBooks(data);
+      setBooks(await loadBooks());
     } catch (err) {
       setBooks([]);
       setError(err instanceof TypeError ? 'Falha de conexão. Verifique sua internet e tente novamente.' : err.message?.startsWith('Não foi possível carregar os livros (erro HTTP') ? err.message : 'Os dados recebidos estão inválidos. Tente novamente.');
