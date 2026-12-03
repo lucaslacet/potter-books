@@ -32,6 +32,7 @@ src/
 │   └── BookDetails/ (BookDetails.jsx, BookDetails.css)
 ├── App.jsx
 ├── App.css
+├── catalogUtils.js
 └── main.jsx
 tests/catalog.test.js
 ```
