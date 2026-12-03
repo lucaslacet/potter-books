@@ -60,4 +60,4 @@ npm run build
 
 ## Captura de tela
 
-Não incluída: o navegador disponível neste ambiente não conseguiu acessar os servidores locais para capturar a interface.
+![Catálogo com os livros carregados e o primeiro volume selecionado](./screenshot.png)
